@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Register / Login</title>
+<style>
+body {
+  background:#0b0b0b;
+  color:white;
+  font-family:Arial;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box {
+  background:#111;
+  border:1px solid #333;
+  padding:20px;
+  width:360px;
+}
+input, button {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:#1a1a1a;
+  border:1px solid #333;
+  color:white;
+}
+button {
+  cursor:pointer;
+}
+.error {
+  color:#ff5555;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2>Register / Sign in</h2>
+
+  <form method="POST">
+    <input name="username" placeholder="Nom d'utilisateur">
+    <input name="password" type="password" placeholder="Mot de passe">
+
+    <button name="action" value="login">🔑 Login</button>
+    <button name="action" value="register">📝 Register</button>
+  </form>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Database</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    /* VIDEO BACKGROUND */
+#video-bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  z-index:-2;
+}
+
+/* DARK OVERLAY */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  z-index:-1;
+}
+
+    .menu-btn{
+  width:30px;
+  height:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+}
+
+.menu-btn span{
+  height:3px;
+  width:100%;
+  background:#00bfff;
+  border-radius:5px;
+  box-shadow:0 0 8px #00bfff;
+  transition:.3s;
+}
+
+.menu-btn:hover span{
+  box-shadow:0 0 15px #00bfff;
+}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  color:white;
+  background:#000;
+  overflow:hidden;
+}
+
+.bg{
+  position:fixed;
+  inset:0;
+  background:url("/static/img/bg.jpg") center/cover no-repeat;
+  z-index:-2;
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:-1;
+}
+
+nav{
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  background:rgba(10,10,10,.9);
+  border-bottom:1px solid #00bfff55;
+  box-shadow:0 0 15px #00bfff55;
+}
+
+nav b{
+  font-size:18px;
+  color:#00bfff;
+}
+
+.grid{
+  min-height:calc(100vh - 60px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:30px;
+}
+
+.card{
+  width:180px;
+  height:180px;
+  background:rgba(10,10,10,.4);
+  border-radius:16px;
+  border:1px solid #00bfff;
+  box-shadow:
+    0 0 15px #00bfff,
+    inset 0 0 20px #00bfff55;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:
+    0 0 30px #00bfff,
+    inset 0 0 30px #00bfff99;
+}
+
+.card img{
+  max-width:100px;
+  max-height:60px;
+  margin-bottom:12px;
+}
+
+.card button{
+  background:transparent;
+  color:#00bfff;
+  border:1px solid #00bfff;
+  padding:6px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.card button:hover{
+  background:#00bfff;
+  color:black;
+}
+</style>
+</head>
+
+<body>
+    <video autoplay muted loop id="video-bg">
+  <source src="{{ url_for('static', filename='video/database.mp4') }}" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <b>📂 Database</b>
+  </div>
+
+  <div class="nav-right">
+    <button id="menuBtn" class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div id="menu" class="menu">
+      <a href="/">🏠 Accueil</a>
+      <a href="/database">📂 Database</a>
+      <a href="/logout">🚪 Déconnexion</a>
+    </div>
+  </div>
+</nav>
+
+
+
+
+<div class="grid">
+  <div class="cards">
+
+    <div class="card">
+  <img src="{{ url_for('static', filename='img/sfr.png') }}">
+  <a href="{{ url_for('download_file', filename='sfr.txt') }}">
+    <button>Télécharger</button>
+  </a>
+</div>
+
+<div class="card">
+  <img src="{{ url_for('static', filename='img/orange.png') }}">
+  <a href="{{ url_for('download_file', filename='orange.txt') }}">
+    <button>Télécharger</button>
+  </a>
+</div>
+
+<div class="card">
+  <img src="{{ url_for('static', filename='img/free.png') }}">
+  <a href="{{ url_for('download_file', filename='free.txt') }}">
+    <button>Télécharger</button>
+  </a>
+</div>
+
+
+    <!-- LIGNE 2 -->
+    <div class="card"><button>Database</button></div>
+    <div class="card"><button>Database</button></div>
+    <div class="card"><button>Database</button></div>
+
+    <!-- LIGNE 3 -->
+    <div class="card"><button>Database</button></div>
+    <div class="card"><button>Database</button></div>
+    <div class="card"><button>Database</button></div>
+
+  </div>
+</div>
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+});
+
+document.addEventListener("click", () => {
+  menu.style.display = "none";
+});
+</script>
+
+</body>
+</html>

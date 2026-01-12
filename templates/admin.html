@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin Panel</title>
+
+<style>
+body{
+  background:#0b0b0b;
+  color:white;
+  font-family:Arial;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#111;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid #333;
+}
+a.btn{
+  padding:6px 10px;
+  background:#ff3333;
+  color:white;
+  text-decoration:none;
+  border-radius:4px;
+}
+.logs{
+  background:#111;
+  padding:10px;
+  height:300px;
+  overflow:auto;
+  font-size:12px;
+  margin-top:20px;
+}
+.admin{
+  color:red;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>👑 Panel Admin</h1>
+<a href="/">⬅ Retour</a> | <a href="/logout">🚪 Logout</a>
+
+<h2>👥 Utilisateurs</h2>
+
+<table>
+<tr>
+  <th>ID</th>
+  <th>Username</th>
+  <th>IP</th>
+  <th>Admin</th>
+  <th>Action</th>
+</tr>
+
+{% for u in users %}
+<tr>
+  <td>{{ u[0] }}</td>
+  <td>{{ u[1] }}</td>
+  <td>{{ u[2] }}</td>
+  <td>{% if u[3] %}<span class="admin">YES</span>{% else %}NO{% endif %}</td>
+  <td>
+    {% if u[1] != "admin" %}
+      <a class="btn" href="/admin/delete/{{ u[0] }}">Supprimer</a>
+    {% endif %}
+  </td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>📜 Logs (datauser.txt)</h2>
+<div class="logs">
+{% for line in logs %}
+  {{ line }}<br>
+{% endfor %}
+</div>
+
+</body>
+</html>
+    
